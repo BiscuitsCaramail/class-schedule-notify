@@ -1,0 +1,4 @@
+# เก็บไฟล์ข้อความในรูปแบบขึ้นบรรทัดใหม่แบบ LF เหมือนกันทุกเครื่อง (Windows / Mac / Linux)
+* text=auto eol=lf
+*.png binary
+*.jpg binary

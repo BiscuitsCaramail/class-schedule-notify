@@ -1,0 +1,36 @@
+# ตั้งค่าการ deploy บน Render (Blueprint) — Render อ่านไฟล์นี้ตอนกด New > Blueprint
+# ขั้นตอนทั้งหมด: docs/DEPLOY-RENDER.md
+# - แผนฟรี: หลับหลังไม่มีคนเข้า 15 นาที (ใช้ UptimeRobot เรียกทุก 10 นาทีกันหลับ) · อัปเกรดเป็น starter ได้ในหน้า Render
+# - push ขึ้น branch main = deploy ใหม่อัตโนมัติ · ตารางในฐานข้อมูลอัปเดตเองตอน server เปิด (schema.sql)
+# - ค่าลับ (sync: false) ไม่อยู่ในไฟล์นี้ — Render ถามตอนสร้างครั้งแรก
+services:
+  - type: web
+    name: class-schedule
+    runtime: node
+    region: singapore # ใกล้ Supabase (สิงคโปร์) และผู้ใช้ในไทย — เปลี่ยนภายหลังไม่ได้
+    plan: free
+    buildCommand: npm ci --omit=dev # ไม่ต้องลงเครื่องมือทดสอบ (embedded-postgres ฯลฯ)
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      - key: NODE_ENV
+        value: production # ไม่พิมพ์รหัส OTP ลง log · กันรัน seed:demo โดยไม่ตั้งใจ
+      - key: APP_TIMEZONE
+        value: Asia/Bangkok
+      - key: TRUST_PROXY
+        value: '1' # Render มี proxy หน้าระบบ 1 ชั้น
+      - key: JWT_SECRET
+        generateValue: true # Render สุ่มให้ (ไม่ใช้ค่าเดียวกับในเครื่อง)
+      - key: DATABASE_URL
+        sync: false # Supabase > Connect > Session pooler (แบบเดียวกับใน .env)
+      - key: GMAIL_USER
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false # แผนฟรีปิดพอร์ต SMTP — ใช้ Gmail API 3 ค่าด้านล่างแทน (มีครบ = ใช้ API)
+      - key: GMAIL_CLIENT_ID
+        sync: false
+      - key: GMAIL_CLIENT_SECRET
+        sync: false
+      - key: GMAIL_REFRESH_TOKEN
+        sync: false # ได้จาก npm run gmail-auth ในเครื่อง

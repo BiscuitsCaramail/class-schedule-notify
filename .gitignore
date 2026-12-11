@@ -1,0 +1,28 @@
+# ค่าลับ (รหัส Gmail, JWT_SECRET) — ห้ามขึ้น git เด็ดขาด
+.env
+
+# ฐานข้อมูล (มีข้อมูลผู้ใช้จริง)
+schedule.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# ไลบรารี — สร้างใหม่ได้ด้วย npm install
+node_modules/
+
+# ไฟล์ของระบบ / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# ฐานข้อมูลและ log ของชุดทดสอบ (npm test สร้างให้เอง)
+tests/.pgdata/
+tests/.logs/
+
+# ไฟล์ทดสอบชั่วคราวของ user-test-agent (สร้างแล้วต้องลบทิ้ง — กันหลุดขึ้น git ถ้าลืม)
+tests/qa-tmp-*
+
+# ไฟล์ของเครื่องมือ AI (Claude Code, impeccable) — ใช้ในเครื่องนี้เท่านั้น
+.claude/
+.impeccable/
+PRODUCT.md

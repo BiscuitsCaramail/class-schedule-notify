@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบตารางเรียน</title>
+  <script src="/js/theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- หน้าเข้าสู่ระบบ / สมัครสมาชิก -->
+  <section id="auth" hidden>
+    <button class="btn btn-outline-secondary theme-toggle theme-toggle-floating" data-theme-toggle title="สลับธีมมืด/สว่าง" aria-label="สลับธีมมืด/สว่าง"><i class="bi bi-moon-stars"></i></button>
+    <div class="auth-hero">
+      <div class="auth-hero-inner">
+        <div class="brand-mark brand-mark-lg"><i class="bi bi-calendar2-week"></i></div>
+        <h1>ระบบตารางเรียน</h1>
+        <p>ตารางเรียนจริงของทุกสัปดาห์ งดเรียน สอนชดเชย และสอบ อยู่ในที่เดียว — ระบบตรวจเวลาชนก่อนบันทึก แล้วแจ้งทุกคนที่เกี่ยวข้อง</p>
+        <ul class="auth-features">
+          <li><i class="bi bi-calendar-check" aria-hidden="true"></i> ลงทะเบียนวิชาโดยไม่ชนเวลา</li>
+          <li><i class="bi bi-arrow-left-right" aria-hidden="true"></i> งดเรียน / สอนชดเชย / สอบนอกเวลา</li>
+          <li><i class="bi bi-door-open" aria-hidden="true"></i> จองห้องเรียนที่ไม่ทับกัน</li>
+          <li><i class="bi bi-bell" aria-hidden="true"></i> แจ้งเตือนในระบบและทางอีเมล</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="auth-side">
+      <div class="auth-card">
+        <div class="brand d-lg-none">
+          <div class="brand-mark"><i class="bi bi-calendar2-week"></i></div>
+          <div>
+            <h1>ระบบตารางเรียน</h1>
+            <p>ตารางเรียนจริงของทุกสัปดาห์ พร้อมแจ้งเตือนเมื่อมีการเปลี่ยนแปลง</p>
+          </div>
+        </div>
+
+        <h2 class="auth-title">ยินดีต้อนรับ</h2>
+        <p class="auth-sub">เข้าสู่ระบบเพื่อใช้งาน หรือสมัครสมาชิกใหม่</p>
+
+        <div id="authNotice" class="alert alert-warning py-2 small" role="alert" hidden></div>
+
+        <div class="tabs" role="tablist" aria-label="เข้าสู่ระบบหรือสมัครสมาชิก">
+          <button type="button" class="tab active" role="tab" id="tabLogin" data-tab="login" aria-selected="true" aria-controls="loginForm">เข้าสู่ระบบ</button>
+          <button type="button" class="tab" role="tab" id="tabRegister" data-tab="register" aria-selected="false" aria-controls="registerForm" tabindex="-1">สมัครสมาชิก</button>
+        </div>
+
+        <form id="loginForm" role="tabpanel" aria-labelledby="tabLogin">
+          <label class="field"><span>อีเมล</span><input type="email" name="email" required autocomplete="username" placeholder="name@example.com"></label>
+          <label class="field"><span>รหัสผ่าน</span><span class="pw-wrap"><input type="password" name="password" required autocomplete="current-password"><button type="button" class="pw-toggle" aria-label="แสดงรหัสผ่าน" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button></span></label>
+          <label class="remember-check"><input type="checkbox" name="remember"> <span>จดจำเครื่องนี้ <em>(บัญชีนักศึกษา — ไม่ต้องเข้าสู่ระบบใหม่ 30 วัน · อย่าติ๊กบนเครื่องสาธารณะ)</em></span></label>
+          <button class="btn btn-primary btn-lg w-100 mt-2" type="submit"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> เข้าสู่ระบบ</button>
+          <p class="auth-help">ลืมรหัสผ่าน? ติดต่อเจ้าหน้าที่วิชาการของคณะ ให้แอดมินหรือผู้ดูแลระบบรีเซ็ตรหัสผ่านให้ (ได้รหัสชั่วคราว แล้วเปลี่ยนเองได้ที่ปุ่ม "รหัสผ่าน") · ยังไม่มีบัญชี กด "สมัครสมาชิก" ด้านบน</p>
+        </form>
+
+        <form id="registerForm" role="tabpanel" aria-labelledby="tabRegister" hidden>
+          <label class="field"><span>ชื่อ-นามสกุล <em>(ภาษาไทย)</em></span><input name="name" required autocomplete="name" placeholder="เช่น สมชาย ใจดี" pattern="\s*[ก-ฺเ-๎.]+(\s+[ก-ฺเ-๎.]+)+\s*" title="กรอกชื่อและนามสกุลเป็นภาษาไทย เว้นวรรคระหว่างชื่อกับนามสกุล เช่น สมชาย ใจดี"></label>
+          <label class="field"><span>อีเมล</span><input type="email" name="email" required placeholder="name@example.com"></label>
+          <label class="field"><span>เบอร์โทร <em>(ไม่บังคับ)</em></span><input name="phone" inputmode="tel"></label>
+          <label class="field"><span>รหัสผ่าน</span><span class="pw-wrap"><input type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัวอักษร"><button type="button" class="pw-toggle" aria-label="แสดงรหัสผ่าน" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button></span></label>
+          <label class="field"><span>สมัครในฐานะ</span>
+            <select name="role">
+              <option value="student">นักศึกษา</option>
+              <option value="teacher">อาจารย์ (ต้องรอแอดมินอนุมัติ — ได้อีเมลแจ้งเมื่ออนุมัติแล้ว)</option>
+            </select>
+          </label>
+          <button class="btn btn-primary btn-lg w-100 mt-2" type="submit"><i class="bi bi-person-plus"></i> สมัครสมาชิก</button>
+        </form>
+
+        <!-- ยืนยันอีเมลด้วยรหัส OTP 6 หลัก (หลังสมัคร หรือเข้าสู่ระบบด้วยบัญชีที่ยังไม่ยืนยัน) -->
+        <form id="verifyForm" hidden>
+          <div class="verify-head">
+            <div class="verify-icon"><i class="bi bi-envelope-check"></i></div>
+            <div>
+              <strong>ยืนยันอีเมล</strong>
+              <p>กรอกรหัส 6 หลักที่ส่งไปที่ <span id="verifyEmail"></span></p>
+            </div>
+          </div>
+          <p id="verifyNotice" class="hint" hidden></p>
+          <input type="hidden" name="email">
+          <label class="field"><span>รหัสยืนยัน</span><input name="code" class="otp-input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code" placeholder="000000"></label>
+          <!-- ต้องใส่รหัสผ่านที่ตั้งตอนสมัครด้วย (กันคนอื่นสมัครด้วยอีเมลเราไว้ก่อน) — ถ้าเพิ่งกรอกในหน้านี้ ระบบใส่ให้และซ่อนช่องนี้ -->
+          <label class="field" id="verifyPasswordField"><span>รหัสผ่านที่ตั้งไว้ตอนสมัคร</span><span class="pw-wrap"><input type="password" name="password" required autocomplete="current-password"><button type="button" class="pw-toggle" aria-label="แสดงรหัสผ่าน" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button></span></label>
+          <button class="btn btn-primary btn-lg w-100 mt-2" type="submit"><i class="bi bi-shield-check"></i> ยืนยันอีเมล</button>
+          <div class="verify-actions">
+            <button type="button" class="btn btn-link btn-sm" id="resendOtp"><i class="bi bi-arrow-clockwise"></i> <span>ส่งรหัสใหม่</span></button>
+            <button type="button" class="btn btn-link btn-sm" id="verifyBack">กลับไปหน้าเข้าสู่ระบบ</button>
+          </div>
+        </form>
+        <p class="auth-legal"><a href="/privacy.html">นโยบายความเป็นส่วนตัว</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- หน้าหลักหลังเข้าสู่ระบบ -->
+  <section id="app" hidden>
+    <aside class="sidebar">
+      <div class="brand brand-sm">
+        <div class="brand-mark"><i class="bi bi-calendar2-week"></i></div>
+        <strong>ตารางเรียน</strong>
+      </div>
+      <nav id="menu" aria-label="เมนูหลัก"></nav>
+      <div class="me">
+        <div class="me-info">
+          <div class="avatar" id="meAvatar"></div>
+          <div>
+            <strong id="meName"></strong>
+            <span id="meRole" class="badge"></span>
+          </div>
+        </div>
+        <div class="me-actions">
+          <button class="btn btn-sm btn-outline-secondary theme-toggle" data-theme-toggle title="สลับธีมมืด/สว่าง" aria-label="สลับธีมมืด/สว่าง"><i class="bi bi-moon-stars"></i></button>
+          <button id="changePassword" class="btn btn-sm btn-outline-secondary" title="เปลี่ยนรหัสผ่าน" aria-label="เปลี่ยนรหัสผ่าน"><i class="bi bi-key"></i> <span>รหัสผ่าน</span></button>
+          <button id="logout" class="btn btn-sm btn-outline-danger" title="ออกจากระบบ" aria-label="ออกจากระบบ"><i class="bi bi-box-arrow-right"></i> <span>ออก</span></button>
+        </div>
+      </div>
+    </aside>
+    <main id="view"></main>
+    <!-- แถบเมนูล่างจอมือถือ (≤ 576px) — router วาดให้ · จอใหญ่ซ่อน -->
+    <nav id="tabbar" aria-label="เมนูลัด"></nav>
+  </section>
+
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title" tabindex="-1"></h2>
+      <button class="btn-close" id="modal-close" aria-label="ปิด"></button>
+    </div>
+    <div id="modal-body"></div>
+  </dialog>
+
+  <!-- ข้อความแจ้งผล: aria-live ถาวร (โปรแกรมอ่านหน้าจอประกาศข้อความที่เพิ่มเข้ามา) · error ใช้ role=alert ในตัว -->
+  <div id="toasts" aria-live="polite" aria-relevant="additions"></div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

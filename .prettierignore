@@ -1,0 +1,7 @@
+node_modules/
+tests/.pgdata/
+tests/.logs/
+package-lock.json
+public/index.html
+docs/
+*.md
